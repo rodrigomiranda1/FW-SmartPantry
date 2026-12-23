@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="25436" systemVersion="26B131" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Alimento" representedClassName=".Alimento" syncable="YES">
+        <attribute name="cantidad" optional="YES" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="categoria" optional="YES" attributeType="String"/>
+        <attribute name="fechaRecordatorio" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fechaVencimiento" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="nombre" optional="YES" attributeType="String"/>
+        <attribute name="recordatorioConfigurado" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="PerfilAlimentario" representedClassName="PerfilAlimentario" syncable="YES">
+        <attribute name="alergias" optional="YES" attributeType="String"/>
+        <attribute name="intolerancias" optional="YES" attributeType="String"/>
+        <attribute name="preferencias" optional="YES" attributeType="String"/>
+    </entity>
+</model>

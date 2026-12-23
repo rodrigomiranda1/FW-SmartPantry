@@ -1,0 +1,10 @@
+.DS_Store
+__MACOSX/
+xcuserdata/
+DerivedData/
+build/
+.env
+*.mp4
+*.mov
+*.pdf
+*.docx
