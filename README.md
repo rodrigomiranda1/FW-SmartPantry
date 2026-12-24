@@ -370,3 +370,36 @@ erDiagram
         string preferencias
     }
 ```
+
+## Capturas
+ 
+_Pendiente: añadir capturas de acceso, despensa, receta y panel web en `docs/capturas/`._
+ 
+## Solución de problemas
+ 
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| Falla la importación del SQL. | La base ya tiene tablas. | Importa el script en una base vacía. |
+| El panel rechaza la contraseña del administrador. | Aún no la definiste. | Sigue [Cuentas de prueba](#cuentas-de-prueba). |
+| "Error del servidor. Revisa el registro de Apache." | MySQL apagado, falta una tabla o `config/supabase.php`. | Revisa el registro de Apache. |
+| "No se pudo iniciar sesión" en la app. | Datos incorrectos, correo sin confirmar o proyecto mal configurado. | Revisa la cuenta y `ServiciosSupabase.swift`. |
+| "Servicio de recetas no disponible". | Falta `DEEPSEEK_API_KEY` o Supabase no pudo validar la sesión. | Configura el secreto e inténtalo de nuevo. |
+| "Restricciones por verificar". | La propuesta fue rechazada. | Revisa el perfil o genera otra receta. |
+| No hay opción para escanear. | El dispositivo no es compatible. | Escribe el código o usa un iPhone compatible. |
+| No llegan recordatorios. | Notificaciones desactivadas. | Toca *Activar avisos* y revisa Ajustes. |
+| "Demasiados intentos. Espera 15 minutos." | 20 intentos fallidos en el panel. | Espera 15 minutos. |
+ 
+## Seguridad
+ 
+- `smart_pantry_api/config/supabase.php` está en `.gitignore`. No lo subas.
+- La clave **publicable** de Supabase puede ir en la app; los datos deben protegerse con RLS. Nunca incluyas la clave `service_role`.
+- La clave de DeepSeek vive solo como secreto de Supabase.
+- Las contraseñas del panel se guardan con `password_hash` y las consultas con parámetros usan sentencias preparadas.
+- Las alergias, intolerancias y preferencias se envían a DeepSeek al generar una receta.
+- Las recetas son sugerencias de IA: no certifican que un plato esté libre de alérgenos ni sustituyen la orientación médica.
+- *Olvidé mi contraseña* abre una página externa cuyo código no está en este repositorio.
+- En producción, sirve la API y el panel por HTTPS y usa una cuenta de base de datos con contraseña.
+ 
+---
+ 
+Proyecto académico **Four Ways SmartPantry**.
