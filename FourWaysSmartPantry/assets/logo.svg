@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Four Ways SmartPantry">
+  <defs>
+    <linearGradient id="hoja-izquierda" x1="13" y1="17" x2="33" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AFCB72"/>
+      <stop offset="1" stop-color="#6E8B3D"/>
+    </linearGradient>
+    <linearGradient id="hoja-derecha" x1="51" y1="21" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2E9060"/>
+      <stop offset="1" stop-color="#0B4D30"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 58V35" stroke="#5E7A33" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M32 40C21.5 38.5 14 30.5 11.5 17.5C23.5 16 31 24.5 32 40Z" fill="url(#hoja-izquierda)"/>
+  <path d="M32 44C42.5 42 50 34 52.5 21C40.5 19.5 33 28 32 44Z" fill="url(#hoja-derecha)"/>
+</svg>

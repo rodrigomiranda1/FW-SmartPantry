@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estadísticas · Four Ways SmartPantry</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/estilos.css?v=6">
+    <script defer src="js/config.js?v=6"></script>
+    <script defer src="js/api.js?v=6"></script>
+    <script defer src="js/comun.js?v=6"></script>
+    <script defer src="js/estadisticas.js?v=6"></script>
+</head>
+<body>
+    <p id="mensaje" class="mensaje" role="alert" hidden></p>
+    <button id="reintentar" class="boton-secundario reintentar" onclick="window.location.reload()" hidden>Volver a intentar</button>
+    <div id="aplicacion" hidden>
+        <aside class="menu">
+            <a href="panel.html" class="marca"><span class="logo" aria-hidden="true"></span><span class="marca-texto"><strong>FOUR WAYS</strong><small>SMARTPANTRY</small></span></a>
+            <small>ADMINISTRACIÓN</small>
+            <nav aria-label="Menú principal">
+                <a href="panel.html" class="activo">Panel principal</a>
+                <a href="usuarios.html">Usuarios</a>
+                <a href="estadisticas.html">Estadísticas</a>
+                <a href="mensaje_recibidos.html">Mensaje Recibidos</a>
+                <a href="cuenta.html">Mi cuenta</a>
+            </nav>
+            <div class="consejo"><strong>Aprovecha lo que tienes</strong><p>Cocina antes de que tus alimentos venzan.</p></div>
+            <button class="cerrar" onclick="cerrarSesion()">Cerrar sesión</button>
+        </aside>
+        <div class="contenedor">
+            <header class="cabecera">
+                <div><small>Administración</small><strong>Estadísticas</strong></div>
+                <a href="cuenta.html" class="cuenta"><span class="insignia">ADMIN</span><span id="nombre_admin"></span></a>
+            </header>
+            <main>
+                <div class="encabezado"><div><h1>Estadísticas</h1><p class="ayuda">Resumen de usuarios y mensajes de la despensa.</p></div><button class="boton-secundario" id="actualizar" onclick="cargarEstadisticas()">Actualizar</button></div>
+                <div class="resumen">
+                    <div class="tarjeta"><div class="tarjeta-cuerpo"><span>Usuarios activos</span><strong id="total_usuarios" class="numero">—</strong></div></div>
+                    <div class="tarjeta"><div class="tarjeta-cuerpo"><span>Usuarios inactivos</span><strong id="total_inactivos" class="numero">—</strong></div></div>
+                    <div class="tarjeta"><div class="tarjeta-cuerpo"><span>Total de usuarios</span><strong id="total_registros" class="numero">—</strong></div></div>
+                    <div class="tarjeta"><div class="tarjeta-cuerpo"><span>Mensajes pendientes</span><strong id="total_pendientes" class="numero">—</strong></div></div>
+                </div>
+                <section class="tarjeta"><div class="tarjeta-cuerpo"><h2>Actividad</h2><p class="ayuda">Los mensajes pendientes son las consultas de los usuarios que todavía no recibieron respuesta.</p><a href="mensaje_recibidos.html">Revisar mensajes pendientes</a></div></section>
+            </main>
+            <footer>Four Ways SmartPantry · Panel del administrador</footer>
+        </div>
+    </div>
+</body>
+</html>
