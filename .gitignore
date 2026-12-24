@@ -8,3 +8,5 @@ build/
 *.mov
 *.pdf
 *.docx
+
+smart_pantry_api/config/supabase.php
