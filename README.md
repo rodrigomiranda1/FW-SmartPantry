@@ -337,3 +337,36 @@ erDiagram
         datetime fecha
     }
 ```
+
+### Reglas de integridad
+ 
+| Regla | Dónde se aplica |
+|---|---|
+| `usuarios.id_rol` → `roles.id_rol` | Clave foránea del script SQL. |
+| Al borrar un usuario se borran sus sesiones y mensajes | Claves foráneas del script SQL. |
+| Al borrar un administrador, los mensajes que respondió se conservan | `mensajes.id_admin` queda en `NULL`. |
+| `usuarios.usuario` y `usuarios.supabase_uid` únicos | Índices del script SQL. |
+| Desactivar un usuario cierra sus sesiones y conserva el historial | `admin.php` |
+| Borrar un usuario elimina sus sesiones y mensajes | `admin_eliminar.php` |
+| Un administrador no puede desactivar ni borrar su propia cuenta | `admin.php`, `admin_eliminar.php` |
+ 
+### Datos locales en iOS (Core Data)
+ 
+Cada cuenta tiene su propio archivo. Estos datos no se sincronizan entre dispositivos.
+ 
+```mermaid
+erDiagram
+    Alimento {
+        string nombre
+        string categoria
+        int64 cantidad
+        date fechaVencimiento
+        date fechaRecordatorio
+        boolean recordatorioConfigurado
+    }
+    PerfilAlimentario {
+        string alergias
+        string intolerancias
+        string preferencias
+    }
+```
