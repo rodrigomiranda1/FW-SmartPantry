@@ -128,7 +128,8 @@ SmartPantry.xcodeproj/  Proyecto de Xcode.
 supabase/functions/     Edge Functions: recetas-perfil (la que usa la app) y recetas (versión sin perfil).
 smart_pantry_api/       API PHP. Se copia a C:\xampp\htdocs\
 FourWaysSmartPantry/    Panel web. Se copia a C:\xampp\htdocs\
-bd_smart_pantry.sql     Script SQL de la base de datos.
+bd_smart_pantry.sql     Base de datos local (MariaDB).
+supabase_soporte.sql    Tabla de ayuda y sus politicas (Supabase).
 ```
 
 **Tecnologías**
@@ -147,3 +148,61 @@ bd_smart_pantry.sql     Script SQL de la base de datos.
 - **XAMPP** con Apache, MariaDB y PHP 8 (extensiones  `curl`, `mysqli` y `mbstring`).
 - Un **proyecto de Supabase** y la [CLI de Supabase](https://supabase.com/docs/guides/cli) para desplegar la función.
 - Una **API key de DeepSeek**.
+
+## Instalación
+
+### 1. Base de datos
+
+El proyecto usa **dos bases de datos**, y cada persona crea las suyas:
+ 
+| Base | Para qué sirve | Script |
+|---|---|---|
+| MariaDB local (XAMPP) | Panel web y API PHP. | `bd_smart_pantry.sql` |
+| Supabase (tu propio proyecto) | Cuentas y consultas de ayuda de la app. | `supabase_soporte.sql` |
+
+**MariaDB**
+
+1. Inicio **Apache** y **MySQL** desde el panel de XAMPP.
+2. Abre `http://localhost/phpmyadmin/` y crea la base **`bd_smart_pantry`**.
+3. Selecciónala e importa `bd_smart_pantry.sql`.
+4. Si usas otro usuario o contraseña de MariaDB, ajústalos en `smart_pantry_api/config/conexion.php`.
+
+**Supabase**
+1. Crea un proyecto en [supabase.com](https://supabase.com) y activa el acceso por correo y contraseña.
+2. Abre el **SQL Editor**, pega el contenido de `supabase_soporte.sql` y ejecútalo.
+
+Las consultas de ayuda se responden escribiendo en la columna `respuesta` desde el **Table Editor** de Supabase.
+
+### 2. API
+
+Copia `smart_pantry_api` a `C:\xampp\htdocs\`, crea `config/supabase.php` (ver [Configuración de Supabase](#configuración-de-supabase)) y comprueba que responde:
+
+```
+http://localhost/smart_pantry_api/api/health.php
+```
+
+### 3. Panel web
+ 
+Copia `FourWaysSmartPantry` a `C:\xampp\htdocs\` y abre `http://localhost/FourWaysSmartPantry/`.
+ 
+El archivo `js/config.js` apunta a `/smart_pantry_api/api/`, así que ambas carpetas deben quedar dentro de `htdocs`.
+ 
+### 4. Función de recetas
+ 
+Desde la raíz del repositorio:
+ 
+```bash
+supabase login
+supabase link --project-ref TU_PROJECT_REF
+supabase secrets set DEEPSEEK_API_KEY=TU_CLAVE
+supabase functions deploy recetas-perfil
+```
+
+### 5. App iOS
+ 
+1. Abre `SmartPantry.xcodeproj` en Xcode y espera a que se descarguen los paquetes.
+2. En `SmartPantry/ServiciosSupabase.swift` coloca la URL y la clave publicable de tu proyecto.
+3. En *Signing & Capabilities* elige tu equipo de desarrollo.
+4. Ejecuta la app (`⌘R`)
+
+La app no llama a la API PHP, así que no necesita la IP de tu PC.
