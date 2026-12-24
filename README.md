@@ -206,3 +206,38 @@ supabase functions deploy recetas-perfil
 4. Ejecuta la app (`⌘R`)
 
 La app no llama a la API PHP, así que no necesita la IP de tu PC.
+
+## Cuentas de prueba
+
+**App iOS (Supabase):** crea una cuenta desde *Crear una cuenta*. Si tu proyecto exige confirmar el correo, confírmalo antes de entrar.
+
+**Panel web:** el script incluye el usuario `admin@despensa.com` sin contraseña. Define la tuya antes de entrar:
+
+```
+php -r "echo password_hash('TU_CONTRASEÑA', PASSWORD_DEFAULT);"
+```
+ 
+```sql
+UPDATE usuarios SET password = 'EL_HASH_GENERADO' WHERE usuario = 'admin@despensa.com';
+```
+
+## Configuración de Supabase
+
+| Dónde | Para qué sirve | Cómo obtenerlo |
+|---|---|---|
+| `SmartPantry/ServiciosSupabase.swift` | Conecta la app (URL y clave publicable). | Panel de Supabase → *Project Settings → API*. |
+| `smart_pantry_api/config/supabase.php` | La API valida el token. No se versiona. | Los mismos valores. |
+| Secreto `DEEPSEEK_API_KEY` | Permite generar recetas. | Plataforma de DeepSeek. |
+ 
+Contenido de `config/supabase.php`:
+ 
+```php
+<?php
+return [
+    'url' => 'https://TU_PROYECTO.supabase.co',
+    'anon_key' => 'TU_CLAVE_PUBLICABLE',
+];
+```
+
+La URL y la clave que trae `ServiciosSupabase.swift` son del proyecto original: reemplázalas por las tuyas.
+
