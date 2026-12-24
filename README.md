@@ -52,3 +52,70 @@ Es un proyecto académico formado por una app iOS, unas funciones en Supabase, A
 - Estadísticas y datos de la cuenta.
 
 > **Nota:** las consultas de **Ayuda** de la app se guardan en Supabase (`soporte_consultas`), mientras que la bandeja del panel lee la tabla `mensajes` de MariaDBB. En este repositorio no hay integración entre ambas.
+
+## Arquitectura
+ 
+```mermaid
+flowchart LR
+    APP[App iOS<br/>Swift + UIKit]
+    CD[(Core Data<br/>un archivo por cuenta)]
+    OFF[Open Food Facts]
+    AUTH[Supabase Auth]
+    SUP[(Supabase<br/>soporte_consultas)]
+    FN[Edge Function<br/>recetas-perfil]
+    IA[DeepSeek API]
+    WEB[Panel web<br/>FourWaysSmartPantry]
+    API[API PHP<br/>smart_pantry_api]
+    DB[(MariaDB<br/>bd_smart_pantry)]
+ 
+    APP --> CD
+    APP -- "código de barras" --> OFF
+    APP -- "correo y contraseña" --> AUTH
+    APP -- "consultas de ayuda" --> SUP
+    APP -- "despensa + perfil" --> FN
+    FN -. "valida el token" .-> AUTH
+    FN --> IA
+    WEB -- "JSON + Bearer token" --> API
+    API --> DB
+    API -. "login_supabase.php" .-> AUTH
+```
+ 
+**Flujo de autenticación**
+ 
+1. La app inicia sesión en Supabase Auth y obtiene un *access token*.
+2. Abre la despensa local de esa cuenta (`SmartPantry-supabase-<uid>.sqlite`).
+3. El token acompaña las consultas de ayuda y la petición de recetas.
+ 
+El panel web entra por `login.php` con un usuario de la tabla `usuarios`. La API emite un **token de sesión propio** (64 caracteres hexadecimales, válido 7 días), guarda solo su hash en `sesiones` y lo recibe en la cabecera `Authorization: Bearer <token>`.
+ 
+La API incluye además `login_supabase.php`, que cambia un token de Supabase por una sesión propia. La app iOS de este repositorio no lo llama.
+ 
+**Generación de una receta**
+ 
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant A as App iOS
+    participant F as recetas-perfil
+    participant S as Supabase Auth
+    participant D as DeepSeek
+ 
+    U->>A: Generar receta
+    A->>F: ingredientes + perfil + token
+    F->>S: valida el token
+    S-->>F: cuenta válida
+    F->>D: pide una receta
+    D-->>F: propuesta
+    F->>F: valida cantidades y restricciones
+    F->>D: pide revisar la propuesta
+    D-->>F: resultado de la revisión
+    alt aceptada o pendiente de etiquetas
+        F-->>A: 200 receta
+        A-->>U: ingredientes y pasos
+    else rechazada
+        F-->>A: 422 motivo
+        A-->>U: mensaje
+    end
+```
+ 
+El botón se habilita con alimentos que vencen hoy o en los próximos 3 días. La petición envía todos los alimentos no vencidos y marca cuáles vencen pronto.
