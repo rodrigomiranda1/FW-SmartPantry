@@ -284,4 +284,56 @@ Todas las respuestas usan este formato:
 | Método | Ruta | Descripción |
 |---|---|---|
 | POST | `functions/v1/recetas-perfil` | Recibe `ingredientes` y `perfil`; devuelve `nombre`, `tiempoMinutos`, `disponibles`, `faltantes` y `pasos`. |
+
+ ## Modelo de datos
+
+ ### Modelo relacional (MariaDB)
+
+ Tablas que crea `bd_smart_pantry.sql`.
  
+```mermaid
+erDiagram
+    ROLES ||--o{ USUARIOS : "asigna"
+    USUARIOS ||--o{ SESIONES : "mantiene"
+    USUARIOS ||--o{ MENSAJES : "envía"
+    USUARIOS |o--o{ MENSAJES : "responde"
+ 
+    ROLES {
+        int id_rol PK
+        varchar nombre
+    }
+    USUARIOS {
+        int id_usuario PK
+        int id_rol FK
+        varchar supabase_uid UK "puede ser NULL"
+        varchar nombre
+        varchar apellido
+        varchar usuario UK
+        varchar password "puede ser NULL"
+        tinyint estado
+        tinyint acepto_terminos
+        datetime fecha_aceptacion_terminos
+    }
+    SESIONES {
+        char token_hash PK
+        int id_usuario FK
+        datetime expira
+    }
+    MENSAJES {
+        int id_mensaje PK
+        int id_usuario FK
+        text pregunta
+        tinyint leido
+        text respuesta
+        int id_admin FK
+        datetime fecha_envio
+        datetime fecha_respuesta
+        tinyint respuesta_vista
+    }
+    INTENTOS_LOGIN {
+        bigint id PK
+        varchar ip
+        varchar usuario
+        datetime fecha
+    }
+```
