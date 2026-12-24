@@ -119,3 +119,31 @@ sequenceDiagram
 ```
  
 El botón se habilita con alimentos que vencen hoy o en los próximos 3 días. La petición envía todos los alimentos no vencidos y marca cuáles vencen pronto.
+
+## Estructura del repositorio
+
+```
+SmartPantry/            App iOS (Swift, Storyboard, Core Data).
+SmartPantry.xcodeproj/  Proyecto de Xcode.
+supabase/functions/     Edge Functions: recetas-perfil (la que usa la app) y recetas (versión sin perfil).
+smart_pantry_api/       API PHP. Se copia a C:\xampp\htdocs\
+FourWaysSmartPantry/    Panel web. Se copia a C:\xampp\htdocs\
+bd_smart_pantry.sql     Script SQL de la base de datos.
+```
+
+**Tecnologías**
+ 
+| Capa | Stack |
+|---|---|
+| iOS | Swift 5, UIKit, Storyboard, Core Data, VisionKit, AVFoundation, UserNotifications, supabase-swift 2.55.8 |
+| Recetas | Supabase Edge Functions (Deno + TypeScript), DeepSeek API |
+| API | PHP 8, MySQLi con consultas preparadas, cURL, Apache |
+| Base de datos | MariaDB / MySQL, Supabase (soporte) |
+| Panel web | HTML, CSS y JavaScript sin frameworks |
+ 
+## Requisitos
+- **macOS con Xcode 26.3** o superior.
+- Dispositivo o simulador con **iOS 17** o superior. El escaneo con cámara requiere un dispositivo compatible.
+- **XAMPP** con Apache, MariaDB y PHP 8 (extensiones  `curl`, `mysqli` y `mbstring`).
+- Un **proyecto de Supabase** y la [CLI de Supabase](https://supabase.com/docs/guides/cli) para desplegar la función.
+- Una **API key de DeepSeek**.
