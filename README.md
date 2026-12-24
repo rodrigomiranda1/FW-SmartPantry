@@ -241,3 +241,47 @@ return [
 
 La URL y la clave que trae `ServiciosSupabase.swift` son del proyecto original: reemplázalas por las tuyas.
 
+## Referencia de la API
+
+Todas las respuestas usan este formato:
+
+```json
+{"success": true, "data": {}, "mensaje": ""}
+```
+
+**Sesión**
+ 
+| Método | Ruta | Descripción |
+|---|---|---|
+| POST | `login.php` | Inicia sesión con usuario y contraseña (panel web). |
+| POST | `login_supabase.php` | Inicia sesión con un token de Supabase; crea el usuario si no existe. |
+| GET | `me.php` | Devuelve el usuario de la sesión. |
+| POST | `logout.php` | Cierra la sesión. |
+ 
+**Mensajes**
+ 
+| Método | Ruta | Quién lo usa | Descripción |
+|---|---|---|---|
+| POST | `mensaje_enviar.php` | Alumno | Envía una consulta. Límite de 10 por hora. |
+| GET | `mensajes_alumno.php` | Alumno | Lista sus mensajes con las respuestas. |
+| POST | `mensajes_alumno.php` | Alumno | Marca una respuesta como vista. |
+| POST | `mensaje_eliminar.php` | Alumno o usuario | Elimina un mensaje propio. |
+| GET | `mensajes.php` | Admin | Bandeja con los mensajes. |
+| POST | `mensaje_leer.php` | Admin | Marca un mensaje como leído. |
+| POST | `mensaje_responder.php` | Admin | Guarda la respuesta. |
+ 
+**Administración**
+ 
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET, POST, PUT, DELETE | `admin.php?recurso=usuarios` | Consulta, alta, edición y desactivación. |
+| GET | `admin.php?recurso=estadisticas` | Totales del panel. |
+| DELETE | `admin_eliminar.php?recurso=usuarios` | Borrado definitivo. |
+| GET | `health.php` | Comprobación de estado del servicio. |
+ 
+**Edge Function**
+ 
+| Método | Ruta | Descripción |
+|---|---|---|
+| POST | `functions/v1/recetas-perfil` | Recibe `ingredientes` y `perfil`; devuelve `nombre`, `tiempoMinutos`, `disponibles`, `faltantes` y `pasos`. |
+ 
