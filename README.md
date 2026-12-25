@@ -372,7 +372,11 @@ erDiagram
 ```
 
 ## Capturas
- 
+<table>
+ <tr> <td align="center"><img src="docs/capturas/Login.jpeg" width="220" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td>
+
+
+ </tr> </table>
  
 ## Solución de problemas
  
