@@ -380,6 +380,8 @@ erDiagram
  
  ![Inicio de sesión del administrador](docs/capturas/LoginAdmin.jpg)
 
+ ![Respuesta a un mensaje](docs/capturas/RespuestaDeAdmin.jpg)
+ 
  
 ## Solución de problemas
  
