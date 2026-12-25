@@ -378,6 +378,8 @@ erDiagram
 
  ### Panel web del administrador
  
+ ![Inicio de sesión del administrador](docs/capturas/LoginAdmin.jpg)
+
  
 ## Solución de problemas
  
