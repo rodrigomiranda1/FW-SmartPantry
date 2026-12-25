@@ -374,9 +374,10 @@ erDiagram
 ## Capturas
 <table>
  <tr> <td align="center"><img src="docs/capturas/Login.jpeg" width="220" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td><td align="center"><img src="docs/capturas/Principal.jpeg" width="220" alt="Pantalla principal"><br><sub>Pantalla principal</sub></td> <td align="center"><img src="docs/capturas/Despensa.jpeg" width="220" alt="Despensa"><br><sub>Despensa</sub></td></tr> <tr> <td align="center"><img src="docs/capturas/AgregarAlimento.jpeg" width="220" alt="Agregar alimento"><br><sub>Agregar alimento</sub></td> <td align="center"><img src="docs/capturas/SugerenciaIA.jpeg" width="220" alt="Sugerencia con IA"><br><sub>Sugerencia con IA</sub></td> <td align="center"><img src="docs/capturas/Perfil-Alergias.jpeg" width="220" alt="Perfil y alergias"><br><sub>Perfil y alergias</sub></td> </tr> <tr> <td align="center"><img src="docs/capturas/AyudaAdmin.jpeg" width="220" alt="Ayuda y consultas"><br><sub>Ayuda y consultas</sub></td>
-
-
  </tr> </table>
+
+ ### Panel web del administrador
+ 
  
 ## Solución de problemas
  
