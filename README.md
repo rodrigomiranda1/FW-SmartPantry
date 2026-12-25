@@ -373,7 +373,7 @@ erDiagram
 
 ## Capturas
 <table>
- <tr> <td align="center"><img src="docs/capturas/Login.jpeg" width="220" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td>
+ <tr> <td align="center"><img src="docs/capturas/Login.jpeg" width="220" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td><td align="center"><img src="docs/capturas/Principal.jpeg" width="220" alt="Pantalla principal"><br><sub>Pantalla principal</sub></td>
 
 
  </tr> </table>
