@@ -373,7 +373,6 @@ erDiagram
 
 ## Capturas
  
-_Pendiente: añadir capturas de acceso, despensa, receta y panel web en `docs/capturas/`._
  
 ## Solución de problemas
  
